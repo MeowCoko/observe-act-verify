@@ -89,8 +89,8 @@ test_gui_offline.py 离线自测（跨平台，共 171 项断言）
 
 ## last 缓存
 
-- 位置：状态目录默认为 `%TEMP%\screenshot-observe`，可通过 `SCREENSHOT_OBSERVE_STATE_DIR` 覆盖。磁盘回退文件：默认 session 为 `last.json`，命名 session 为 `last-<sha256(session)[:16]>.json`；`SCREENSHOT_OBSERVE_LAST` 优先。
-- session 名称：`--session NAME`，或环境变量 `SCREENSHOT_OBSERVE_SESSION`，默认 `default`。daemon 的内存 last 按会话隔离；同名 session 属于同一工作流。
+- 位置：状态目录默认为 `%TEMP%\observe-act-verify`，可通过 `OBSERVE_ACT_VERIFY_STATE_DIR` 覆盖。磁盘回退文件：默认 session 为 `last.json`，命名 session 为 `last-<sha256(session)[:16]>.json`；`OBSERVE_ACT_VERIFY_LAST` 优先。
+- session 名称：`--session NAME`，或环境变量 `OBSERVE_ACT_VERIFY_SESSION`，默认 `default`。daemon 的内存 last 按会话隔离；同名 session 属于同一工作流。
 - 内容：target/origin/frame_rect/state/full records/时间戳；不包含帧图像。
 - 写入：每次完整 `look`、`wait` 结束、`near/box/zoom` 重新捕获后；先写入同目录临时文件，再通过 `os.replace` 原子替换，失败时静默忽略。
 - 读取：CLI 的 `act 5 ...`、省略 target 的 `wait`、`look --vs last/--near/--box`；`--zoom` 因缓存无帧会重新捕获。

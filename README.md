@@ -1,4 +1,4 @@
-# screenshot-observe
+# observe-act-verify
 
 Windows GUI 观察与操作工具，提供窗口截图、控件识别、元素定位、点击与输入自动化、状态等待与流程编排。适用于 Windows 10 1903+ 与 Windows 11。
 

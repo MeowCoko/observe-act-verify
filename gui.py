@@ -49,7 +49,7 @@ CLIENT_TIMEOUT_SECONDS = 600.0
 def session_name(args=None) -> str:
     if args is not None and getattr(args, "session", None):
         return str(args.session)
-    return os.environ.get("SCREENSHOT_OBSERVE_SESSION") or DEFAULT_SESSION
+    return os.environ.get("OBSERVE_ACT_VERIFY_SESSION") or DEFAULT_SESSION
 
 
 def _session_key(session: str) -> str:
@@ -57,12 +57,12 @@ def _session_key(session: str) -> str:
 
 
 def _state_root() -> Path:
-    override = os.environ.get("SCREENSHOT_OBSERVE_STATE_DIR")
-    return Path(override) if override else Path(tempfile.gettempdir()) / "screenshot-observe"
+    override = os.environ.get("OBSERVE_ACT_VERIFY_STATE_DIR")
+    return Path(override) if override else Path(tempfile.gettempdir()) / "observe-act-verify"
 
 
 def last_cache_path(session=None) -> Path:
-    override = os.environ.get("SCREENSHOT_OBSERVE_LAST")
+    override = os.environ.get("OBSERVE_ACT_VERIFY_LAST")
     if override:
         return Path(override)
     name = "last.json" if not session or session == DEFAULT_SESSION else f"last-{_session_key(session)}.json"
@@ -921,7 +921,7 @@ def _add_json_out(p):
 
 def _add_run_control(p):
     p.add_argument("--session", default=None, metavar="NAME",
-                   help="常驻会话名称（默认读取环境变量 SCREENSHOT_OBSERVE_SESSION，否则为 default）；last 按会话隔离")
+                   help="常驻会话名称（默认读取环境变量 OBSERVE_ACT_VERIFY_SESSION，否则为 default）；last 按会话隔离")
     p.add_argument("--direct", action="store_true",
                    help="绕过常驻 daemon，在当前进程直接执行（调试或降级用途）")
 
@@ -1083,7 +1083,7 @@ def main(argv=None) -> int:
                     "code": "E_INTERNAL", "msg": "常驻服务未返回错误详情"})}), flush=True)
                 return 1
             # 只在尚未向后端发送请求时到这里；act 不会在断连后被自动重放。
-            print("[screenshot-observe] 常驻服务不可用，已切换为当前进程执行", file=sys.stderr, flush=True)
+            print("[observe-act-verify] 常驻服务不可用，已切换为当前进程执行", file=sys.stderr, flush=True)
         if args.cmd == "look":
             doc, _st = cmd_look(args, None)
         elif args.cmd == "act":

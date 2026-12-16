@@ -935,9 +935,9 @@ def t_flow_snapshot_session():
 
     # session 隔离的 last/info 路径，及转发的调用方选项清理。
     tmpdir = tempfile.mkdtemp(prefix="so-state-")
-    old_dir = os.environ.get("SCREENSHOT_OBSERVE_STATE_DIR")
-    old_last = os.environ.pop("SCREENSHOT_OBSERVE_LAST", None)
-    os.environ["SCREENSHOT_OBSERVE_STATE_DIR"] = tmpdir
+    old_dir = os.environ.get("OBSERVE_ACT_VERIFY_STATE_DIR")
+    old_last = os.environ.pop("OBSERVE_ACT_VERIFY_LAST", None)
+    os.environ["OBSERVE_ACT_VERIFY_STATE_DIR"] = tmpdir
     try:
         p1, p2 = gui.last_cache_path("alpha"), gui.last_cache_path("beta")
         check("session last 隔离", p1 != p2 and p1.parent == Path(tmpdir), str((p1, p2)))
@@ -946,11 +946,11 @@ def t_flow_snapshot_session():
         check("forward 去控制参数", gui._forward_argv(
             ["look", "--session", "x", "--no-ocr", "--direct"]) == ["look", "--no-ocr"])
     finally:
-        os.environ.pop("SCREENSHOT_OBSERVE_STATE_DIR", None)
+        os.environ.pop("OBSERVE_ACT_VERIFY_STATE_DIR", None)
         if old_dir is not None:
-            os.environ["SCREENSHOT_OBSERVE_STATE_DIR"] = old_dir
+            os.environ["OBSERVE_ACT_VERIFY_STATE_DIR"] = old_dir
         if old_last is not None:
-            os.environ["SCREENSHOT_OBSERVE_LAST"] = old_last
+            os.environ["OBSERVE_ACT_VERIFY_LAST"] = old_last
         shutil.rmtree(tmpdir, ignore_errors=True)
 
 
@@ -958,8 +958,8 @@ def t_last_cache():
     print("== 磁盘 last ==")
     tmpdir = tempfile.mkdtemp(prefix="so-last-")
     path = os.path.join(tmpdir, "last.json")
-    old_env = os.environ.get("SCREENSHOT_OBSERVE_LAST")
-    os.environ["SCREENSHOT_OBSERVE_LAST"] = path
+    old_env = os.environ.get("OBSERVE_ACT_VERIFY_LAST")
+    os.environ["OBSERVE_ACT_VERIFY_LAST"] = path
     old_run = action.run_act
     try:
         rec = _record(1, "保存", aid="b1")
@@ -988,9 +988,9 @@ def t_last_cache():
     finally:
         action.run_act = old_run
         if old_env is None:
-            os.environ.pop("SCREENSHOT_OBSERVE_LAST", None)
+            os.environ.pop("OBSERVE_ACT_VERIFY_LAST", None)
         else:
-            os.environ["SCREENSHOT_OBSERVE_LAST"] = old_env
+            os.environ["OBSERVE_ACT_VERIFY_LAST"] = old_env
         shutil.rmtree(tmpdir, ignore_errors=True)
 
 

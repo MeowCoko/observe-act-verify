@@ -1,5 +1,5 @@
 ---
-name: screenshot-observe
+name: observe-act-verify
 description: Windows GUI 观察与自动化工具，提供窗口截图、控件识别、元素定位、点击与输入操作、状态等待与流程编排。适用于 Win10 1903+ 与 Win11。
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   requires: "windows-capture, uiautomation, rapidocr"
 ---
 
-# screenshot-observe
+# observe-act-verify
 
 工具仅返回事实与证据，操作策略由调用方决定。`look`、`act`、`wait`、`flow`、`status` 默认使用按会话隔离的常驻 daemon；`--direct` 在当前进程执行，`--session NAME` 指定会话。
 
